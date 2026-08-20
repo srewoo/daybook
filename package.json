@@ -1,0 +1,20 @@
+{
+  "name": "daybook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daybook \u2014 a local-first task manager for Chrome (MV3).",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:dst && npm run test:ahead",
+    "test:dst": "TZ=America/New_York node --test test/",
+    "test:ahead": "TZ=Asia/Kolkata node --test test/",
+    "typecheck": "tsc -p jsconfig.json",
+    "package": "rm -f daybook.zip && zip -r daybook.zip manifest.json icons src -x '*.DS_Store'",
+    "preview": "node dev/serve.mjs",
+    "icons": "python3 design/make-icons.py"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.5.4"
+  }
+}

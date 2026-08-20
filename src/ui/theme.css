@@ -1,0 +1,253 @@
+/*
+ * Daybook — shared surface.
+ * Ported from mockups.html. The rules that carry the identity are, in order:
+ * the hairline spine down the left margin, priority as a *mark* in the gutter
+ * rather than a colour, and exactly one colour in the entire product — late.
+ *
+ * Fonts: MV3's CSP blocks remote font loading and a network dependency would
+ * break the offline promise, so IBM Plex must be bundled to be used. Drop the
+ * woff2 files into fonts/ and uncomment the @font-face block below; until then
+ * the stacks fall back to the closest system faces (Georgia for the serif,
+ * SF Mono / Consolas for the mono), which preserves the typographic contrast.
+ */
+
+/*
+@font-face { font-family:'IBM Plex Sans';  src:url('../../fonts/IBMPlexSans-Regular.woff2') format('woff2');  font-weight:400; font-display:block; }
+@font-face { font-family:'IBM Plex Sans';  src:url('../../fonts/IBMPlexSans-Medium.woff2') format('woff2');   font-weight:500; font-display:block; }
+@font-face { font-family:'IBM Plex Serif'; src:url('../../fonts/IBMPlexSerif-Regular.woff2') format('woff2'); font-weight:400; font-display:block; }
+@font-face { font-family:'IBM Plex Serif'; src:url('../../fonts/IBMPlexSerif-Italic.woff2') format('woff2');  font-weight:400; font-style:italic; font-display:block; }
+@font-face { font-family:'IBM Plex Mono';  src:url('../../fonts/IBMPlexMono-Regular.woff2') format('woff2');  font-weight:400; font-display:block; }
+@font-face { font-family:'IBM Plex Mono';  src:url('../../fonts/IBMPlexMono-Medium.woff2') format('woff2');   font-weight:500; font-display:block; }
+@font-face { font-family:'IBM Plex Mono';  src:url('../../fonts/IBMPlexMono-SemiBold.woff2') format('woff2'); font-weight:600; font-display:block; }
+*/
+
+:root{
+  --paper:#FBFAF9;
+  --ink:#17191B;
+  --graphite:#63696E;
+  --mute:#9AA0A6;
+  --rule:#E4E1DC;
+  --rule-soft:#F0EEEA;
+  --flag:#97231F;
+  --done:#A2A7AB;
+  --shell:#DCD9D4;
+
+  --font-sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif:'IBM Plex Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{
+  background:var(--paper);
+  font-family:var(--font-sans);
+  color:var(--ink);
+}
+[hidden]{display:none !important}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:1px}
+
+/* ---------------------------------------------------------- the spine */
+.band{
+  font-family:var(--font-mono);
+  font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);
+  padding:16px 18px 7px;
+}
+.band.flagged{color:var(--flag)}
+
+/* A band that is also a disclosure control. It inherits .band wholesale so an
+   open day heading is typographically identical to a plain one — the caret and
+   the count are the only things that mark it as interactive. */
+.band-toggle{
+  display:flex;align-items:center;gap:7px;width:100%;
+  background:none;border:none;text-align:left;cursor:pointer;
+  font:inherit;font-family:var(--font-mono);
+  font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:inherit;
+}
+.band-toggle:hover{color:var(--ink)}
+.band-toggle .band-label{flex:1}
+.band-toggle .caret{
+  width:0;height:0;flex:none;
+  border-left:4px solid currentColor;
+  border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;
+  transition:transform .12s ease;
+}
+.band-toggle[aria-expanded="true"] .caret{transform:rotate(90deg) translateX(1px)}
+.band-count{letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.band-count.clear{color:var(--rule)}
+
+.spine{position:relative;padding-left:18px}
+.spine::before{
+  content:'';position:absolute;left:18px;top:0;bottom:0;
+  width:1px;background:var(--rule);
+}
+
+.row{
+  position:relative;
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 18px 11px 16px;
+  cursor:pointer;
+  border-bottom:1px solid var(--rule-soft);
+  background:none;border-left:none;border-right:none;border-top:none;
+  width:100%;text-align:left;font:inherit;color:inherit;
+}
+.row:hover{background:#F5F3F0}
+.row:focus-visible{outline:1.5px solid var(--ink);outline-offset:-2px}
+.row::before{
+  content:'';position:absolute;left:0;top:11px;bottom:11px;
+  transform:translateX(-50%);
+}
+.row.p-high::before{width:5px;background:var(--ink)}
+.row.p-medium::before{width:3px;background:var(--mute)}
+.row.p-low::before{width:1px;background:var(--ink);opacity:.28}
+
+.box{
+  flex:none;width:13px;height:13px;margin-top:4px;
+  border:1px solid var(--mute);border-radius:1px;background:transparent;
+  cursor:pointer;position:relative;padding:0;
+}
+.box:hover{border-color:var(--ink)}
+.row.is-done .box{background:var(--mute);border-color:var(--mute)}
+.row.is-done .box::after{
+  content:'';position:absolute;left:4px;top:1px;width:3.5px;height:7px;
+  border:solid var(--paper);border-width:0 1.5px 1.5px 0;transform:rotate(42deg);
+}
+.t-main{flex:1;min-width:0}
+.t-title{
+  font-family:var(--font-serif);
+  font-size:14.5px;font-weight:400;line-height:1.34;letter-spacing:-.005em;
+  overflow-wrap:anywhere;
+}
+.row.is-done .t-title{color:var(--done);text-decoration:line-through;text-decoration-thickness:1px}
+.t-meta{
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:.06em;color:var(--mute);
+  margin-top:4px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;
+}
+.t-meta .late{color:var(--flag);font-weight:500}
+.t-desc{
+  font-size:12.5px;line-height:1.55;color:var(--graphite);
+  margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.row-act{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:none;border:none;color:var(--mute);cursor:pointer;padding:2px 4px;
+  align-self:center;flex:none;
+}
+.row-act:hover{color:var(--ink);text-decoration:underline}
+.row.is-done .row-act{color:var(--graphite)}
+
+/* ---------------------------------------------------------- buttons */
+.btn{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;
+  background:none;border:1px solid transparent;color:var(--graphite);
+  padding:6px 9px;cursor:pointer;border-radius:2px;
+}
+.btn:hover{background:#EFEDE9;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:disabled:hover{background:none;color:var(--graphite)}
+.btn.primary{border-color:var(--ink);color:var(--ink)}
+.btn.primary:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{border:1px solid var(--rule)}
+.btn.warn{border:1px solid var(--flag);color:var(--flag)}
+.btn.warn:hover{background:var(--flag);color:var(--paper)}
+.spacer{flex:1}
+.kbd{
+  font-family:var(--font-mono);font-size:9px;
+  border:1px solid var(--rule);border-radius:2px;padding:1px 4px;color:var(--mute);
+  margin-left:6px;
+}
+.btn.primary:hover .kbd{border-color:var(--paper);color:var(--paper)}
+
+/* ---------------------------------------------------------- form */
+.form{padding:18px}
+.field{margin-bottom:15px}
+.field label,.field .lbl{
+  display:block;font-family:var(--font-mono);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:6px;
+}
+.field input[type=text],.field textarea,.field input[type=date]{
+  width:100%;background:transparent;border:none;
+  border-bottom:1px solid var(--rule);
+  padding:5px 0 7px;color:var(--ink);
+  font-family:var(--font-serif);font-size:14.5px;
+}
+.field textarea{
+  font-family:var(--font-sans);font-size:12.5px;
+  line-height:1.55;resize:none;height:60px;
+}
+.field input[type=date]{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.field input::placeholder,.field textarea::placeholder{color:#C4C1BC}
+.field-err{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;
+  color:var(--flag);margin-top:6px;
+}
+.counter{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.06em;
+  color:var(--mute);float:right;text-transform:none;
+}
+.counter.over{color:var(--flag)}
+
+.pri-set{display:flex;gap:0;border:1px solid var(--rule);border-radius:2px;width:fit-content}
+.pri{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--graphite);
+  background:none;border:none;border-right:1px solid var(--rule);
+  padding:7px 12px;cursor:pointer;
+}
+.pri:last-child{border-right:none}
+.pri:hover{background:#F2F0EC}
+.pri[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pri i{display:block;height:12px;background:currentColor}
+.pri.h i{width:5px}
+.pri.m i{width:3px}
+.pri.l i{width:1px}
+
+/* ---------------------------------------------------------- empty states */
+.empty{
+  padding:44px 24px;text-align:center;
+}
+.empty p{
+  font-family:var(--font-serif);font-size:15px;font-style:italic;
+  color:var(--graphite);margin-bottom:16px;
+}
+
+/* ---------------------------------------------------------- toast */
+.toast{
+  position:fixed;left:50%;bottom:56px;transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+  padding:8px 12px;border-radius:2px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 6px 20px -6px rgba(0,0,0,.4);
+  z-index:80;max-width:calc(100% - 32px);
+}
+.toast button{
+  font-family:inherit;font-size:inherit;letter-spacing:inherit;
+  background:none;border:none;color:var(--paper);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;padding:0;
+}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
+
+/* A row with a description is expandable; the hairline marker is the only hint
+   it needs, and it disappears once the description is showing. */
+.row.has-desc .t-title::after{
+  content:'';display:inline-block;vertical-align:middle;
+  width:9px;height:1px;background:var(--mute);margin-left:8px;
+}
+.row.has-desc.is-open .t-title::after{display:none}
+
+/* The title block doubles as the expand / select control. It must look like
+   nothing — the row is the affordance, not a button chrome. */
+.t-open{
+  background:none;border:none;padding:0;margin:0;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
+  display:block;
+}
+.t-open:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Daybook",
+  "version": "1.0.0",
+  "description": "A local-first task list with a morning brief and an end-of-day check. No account, no server, no network.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "notifications", "downloads"],
+  "host_permissions": [],
+  "background": { "service_worker": "src/background/service-worker.js", "type": "module" },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "Daybook",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "options_page": "src/ui/settings.html",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+T", "mac": "Alt+T" }, "description": "Open Daybook" },
+    "open-full-list": { "suggested_key": { "default": "Alt+Shift+T", "mac": "Alt+Shift+T" }, "description": "Open the full task list in a tab" }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

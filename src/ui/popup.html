@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daybook</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup">
+
+  <header class="p-head">
+    <div class="p-head-row">
+      <div class="date-stamp" id="stamp">&nbsp;</div>
+      <div class="count-stamp" id="counts"></div>
+    </div>
+    <div class="views" id="views" role="group" aria-label="View"></div>
+  </header>
+
+  <main class="p-body" id="body" tabindex="-1"></main>
+
+  <form class="p-body" id="form-pane" hidden>
+    <div class="form">
+      <div class="field">
+        <label for="f-title">Title <span class="counter" id="c-title"></span></label>
+        <input id="f-title" type="text" maxlength="200" autocomplete="off" required
+               placeholder="What needs doing?">
+        <div class="field-err" id="e-title" hidden></div>
+      </div>
+      <div class="field">
+        <label for="f-desc">Description <span class="counter" id="c-desc"></span></label>
+        <textarea id="f-desc" maxlength="2000"
+                  placeholder="Optional — anything you'd forget by tomorrow"></textarea>
+      </div>
+      <div class="field">
+        <span class="lbl">Priority</span>
+        <div id="f-pri"></div>
+      </div>
+      <div class="field">
+        <label for="f-due">Due date</label>
+        <input id="f-due" type="date">
+        <div class="quick" id="f-quick"></div>
+      </div>
+    </div>
+  </form>
+
+  <footer class="p-foot" id="foot-list">
+    <button class="btn primary" id="b-add" type="button">+ Add task<span class="kbd">N</span></button>
+    <div class="spacer"></div>
+    <button class="btn" id="b-tab" type="button" title="Open the full list in a tab">Open tab</button>
+    <button class="btn" id="b-settings" type="button" title="Settings">Settings</button>
+  </footer>
+
+  <footer class="p-foot" id="foot-form" hidden>
+    <button class="btn primary" id="b-save" type="button">Save task<span class="kbd">⌘↵</span></button>
+    <button class="btn" id="b-cancel" type="button">Cancel</button>
+  </footer>
+
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

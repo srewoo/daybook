@@ -1,0 +1,48 @@
+.popup{width:380px;height:580px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+.p-head{
+  padding:17px 18px 0;
+  border-bottom:1px solid var(--rule);
+}
+.p-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.date-stamp{
+  font-family:var(--font-mono);
+  font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+}
+.count-stamp{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--graphite);text-align:right}
+.count-stamp .late{color:var(--flag);font-weight:500}
+
+.p-body{flex:1;overflow-y:auto;overflow-x:hidden}
+.p-body:focus{outline:none}
+.p-body::-webkit-scrollbar{width:8px}
+.p-body::-webkit-scrollbar-thumb{background:var(--rule)}
+
+.p-foot{
+  border-top:1px solid var(--rule);
+  padding:9px 12px;display:flex;align-items:center;gap:6px;
+  background:var(--paper);
+}
+
+.quick{display:flex;gap:6px;margin-top:9px}
+.quick button{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);border-radius:2px;
+  color:var(--graphite);padding:4px 8px;cursor:pointer;
+}
+.quick button:hover{border-color:var(--ink);color:var(--ink)}
+.quick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* The view switch. Underline rather than a pill: it sits directly on the head
+   rule, so the active view reads as a tab of the sheet below it. */
+.views{display:flex;gap:2px;margin-top:12px}
+.views button{
+  font-family:var(--font-mono);
+  font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--mute);padding:6px 9px 8px;cursor:pointer;
+  margin-bottom:-1px;
+}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+.toast{bottom:52px}

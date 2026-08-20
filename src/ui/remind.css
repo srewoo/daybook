@@ -1,0 +1,37 @@
+.remind-body{overflow:hidden}
+.remind{
+  width:100%;min-height:100vh;display:flex;flex-direction:column;
+  border-top:3px solid var(--ink);
+}
+.remind.evening{border-top-color:var(--flag)}
+.r-head{padding:22px 24px 16px;border-bottom:1px solid var(--rule)}
+.r-eyebrow{
+  font-family:var(--font-mono);font-size:9.5px;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--mute);
+}
+.r-eyebrow.flagged{color:var(--flag)}
+.r-h{
+  font-family:var(--font-serif);font-size:25px;font-weight:400;
+  letter-spacing:-.018em;margin-top:9px;
+}
+.r-sub{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+  color:var(--graphite);margin-top:8px;
+}
+.r-sub .late{color:var(--flag);font-weight:500}
+.r-body{flex:1;overflow-y:auto}
+.r-body .spine{padding-left:24px}
+.r-body .spine::before{left:24px}
+.r-body .row{padding:11px 24px 11px 16px;cursor:default}
+.r-body .row:hover{background:transparent}
+.r-foot{
+  padding:13px 16px;border-top:1px solid var(--rule);
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  background:var(--paper);
+}
+.r-foot .btn{padding:6px 8px}
+.allclear{
+  padding:26px 24px;font-family:var(--font-serif);
+  font-size:16px;font-style:italic;color:var(--graphite);
+}
+.toast{bottom:64px}

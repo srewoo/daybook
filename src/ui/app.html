@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daybook</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="app-body">
+<div class="app">
+
+  <aside class="app-rail">
+    <div class="rail-brand">Daybook</div>
+    <nav class="nav" id="nav" aria-label="Views"></nav>
+    <div class="rail-foot">
+      <button class="btn" id="b-settings" type="button">Settings</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="main-head">
+      <h1 class="main-h1"><span id="head-label">Today</span> <em id="head-sub"></em></h1>
+      <div class="head-tools">
+        <label class="sr-only" for="q">Search tasks</label>
+        <input class="search" id="q" type="search" placeholder="Search…" autocomplete="off">
+        <select class="pfilter" id="pfilter" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option value="high">High only</option>
+          <option value="medium">Medium only</option>
+          <option value="low">Low only</option>
+        </select>
+        <button class="btn primary" id="b-add" type="button">+ Add<span class="kbd">N</span></button>
+      </div>
+    </div>
+    <div class="app-list" id="list"></div>
+  </main>
+
+  <aside class="app-side" id="side"></aside>
+
+</div>
+
+<dialog class="modal" id="modal">
+  <form method="dialog" id="modal-form">
+    <div class="modal-head" id="modal-title">New task</div>
+    <div class="form">
+      <div class="field">
+        <label for="m-title">Title <span class="counter" id="mc-title"></span></label>
+        <input id="m-title" type="text" maxlength="200" autocomplete="off" placeholder="What needs doing?">
+        <div class="field-err" id="me-title" hidden></div>
+      </div>
+      <div class="field">
+        <label for="m-desc">Description <span class="counter" id="mc-desc"></span></label>
+        <textarea id="m-desc" maxlength="2000" placeholder="Optional — anything you'd forget by tomorrow"></textarea>
+      </div>
+      <div class="field">
+        <span class="lbl">Priority</span>
+        <div id="m-pri"></div>
+      </div>
+      <div class="field">
+        <label for="m-due">Due date</label>
+        <input id="m-due" type="date">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn primary" id="m-save" type="button">Save<span class="kbd">⌘↵</span></button>
+      <button class="btn" id="m-cancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

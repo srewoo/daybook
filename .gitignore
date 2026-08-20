@@ -1,0 +1,7 @@
+node_modules/
+daybook.zip
+.playwright-mcp/
+.DS_Store
+design/daybook-icon-directions.html
+design/preview-*.png
+design
