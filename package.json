@@ -11,7 +11,8 @@
     "typecheck": "tsc -p jsconfig.json",
     "package": "rm -f daybook.zip && zip -r daybook.zip manifest.json icons src -x '*.DS_Store'",
     "preview": "node dev/serve.mjs",
-    "icons": "python3 design/make-icons.py"
+    "icons": "python3 design/make-icons.py",
+    "store": "python3 store/make-store.py"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.268",

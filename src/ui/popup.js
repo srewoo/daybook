@@ -242,6 +242,8 @@ function openForm() {
 
   ui.body.hidden = true;
   ui.footList.hidden = true;
+  // The switch selects between lists; there is no list on screen to select.
+  ui.views.hidden = true;
   ui.formPane.hidden = false;
   ui.footForm.hidden = false;
   ui.stamp.textContent = 'New task';
@@ -255,6 +257,7 @@ function closeForm() {
   ui.footForm.hidden = true;
   ui.body.hidden = false;
   ui.footList.hidden = false;
+  ui.views.hidden = false;
   ui.stamp.textContent = stampDate(today());
   render();
   ui.body.focus();
